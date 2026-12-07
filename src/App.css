@@ -1,0 +1,16 @@
+.App {
+  font-family: system-ui, sans-serif;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.App button {
+  font-size: 1rem;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.App li {
+  padding: 6px 0;
+}
