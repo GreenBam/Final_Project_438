@@ -1,0 +1,44 @@
+.spell{
+    width: 27vw;
+    background-color: rgb(102, 102, 102);
+    padding:1vw;
+    display: flex;
+    flex-direction: column;
+}
+
+.spell h1 {
+    font-size: 1rem;
+    font-weight: bold;
+
+}
+
+.spell p{
+    font-size: 0.75rem;
+    height: stretch;
+
+}
+
+.spellTitle{
+    margin: 0;
+    padding: 0;
+}
+.spellTitle input{
+    width: stretch;
+}
+
+.spellContent textarea{
+    width: stretch;
+    height: stretch;
+}
+
+.spellontent{
+    display: flex;
+    height: stretch;
+}
+
+@media (max-width: 900px) {
+    .spells{
+        width: 40vw;
+        height: 40vw;
+    }
+}

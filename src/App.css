@@ -1,16 +1,73 @@
-.App {
-  font-family: system-ui, sans-serif;
-  max-width: 480px;
-  margin: 40px auto;
-  padding: 0 16px;
+.site-header {
+  background-color: rgb(45, 45, 45);
+  color: white;
+  padding: 1rem;
+  flex: 0 1 auto;
+  border-bottom: 1.5px  solid #000000;
 }
 
-.App button {
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.logo {
+  font-size: 1.75em;
+}
+
+.plus {
+  font-size: 1.75rem;
+  vertical-align: middle;
+}
+
+body {
+  margin: 0;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.content {
+  display: flex;
+  flex-flow: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  background-color: rgb(205, 205, 205);
+  flex: 1 1 auto;
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+  /*
+  display:grid;
+  justify-content: center;
+  gap: 1em; */
+}
+
+.inner-content {
+  margin-top: 1.5vh;
+  margin-bottom: 20vh;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-content: start;
+  width: 89vw;
+  gap: 1vw
+}
+
+.btn {
+  padding: 1.25rem 0.30rem;
   font-size: 1rem;
-  padding: 8px 16px;
-  cursor: pointer;
+  border-radius: 5px;
+  background-color: white;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.App li {
-  padding: 6px 0;
+
+@media (max-width: 900px) {
+  .inner-content{
+    width: 85vw;
+  }
 }

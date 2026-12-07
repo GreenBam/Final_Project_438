@@ -1,0 +1,9 @@
+.subheader {
+  margin:0;
+  background-color: rgb(218, 183, 138);
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+  padding: 10px;
+  text-align: center;
+}
