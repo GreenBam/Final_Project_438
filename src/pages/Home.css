@@ -34,7 +34,7 @@ body {
 }
 
 .main-content {
-  background-color: rgb(205, 205, 205);
+  background-color: rgb(255, 255, 255);
   display: flex;
   flex-direction: column;
   display: flex;
@@ -67,9 +67,8 @@ body {
   white-space: nowrap;
 }
 
-.subheader {
+.subheaders {
   margin:0;
-  background-color: rgb(50, 115, 83);
   flex: 0 1 auto;
   display: flex;
   justify-content: space-between;
@@ -78,6 +77,18 @@ body {
   padding: 10px;
 }
 
+.headings{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.level{
+  color: aliceblue;
+  background-color: black;
+  padding: 10px;
+}
 
 @media (max-width: 900px) {
   .inner-content{

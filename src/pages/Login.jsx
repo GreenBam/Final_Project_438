@@ -14,7 +14,7 @@ function Login() {
     signInWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
         // Signed in
-        navigate("/home");
+        navigate("/");
       })
       .catch((error) => {
         console.error(error.code, error.message);

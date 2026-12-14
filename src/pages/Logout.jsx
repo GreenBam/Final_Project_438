@@ -13,7 +13,7 @@ function Logout() {
     signOut(auth).catch((error) => {
       console.error("Error logging out", error);
     });
-    navigate("/");
+    navigate("/login");
   }
 
   return (

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import SpellComponent from "../components/SpellComponent.jsx";
 import { onAuthStateChanged } from "firebase/auth";
 import './Home.css'
-import { collection, getDocs, updateDoc, doc } from "firebase/firestore";
+import { collection, getDocs, updateDoc, doc, where, query } from "firebase/firestore";
 import { auth, db } from '../firebase.js';
 import { Link, useNavigate } from "react-router-dom";
 
@@ -12,33 +12,51 @@ function Home() {
 
   const [spells, setSpells] = useState([]);
 
-    const navigate = useNavigate();
+  const [tagsOp, setTags] = useState(new Set());
+
+  const [filterBy, setFilter] = useState("All");
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        // User is logged in
+
         setUser(user);
       } else {
-        // No user is logged in
+
         setUser(null);
-        // TODO 2c: send logged-out visitors to the /login page
+
         navigate("/login");
       }
     });
-    // Stop listening when the Lounge disappears from the screen
+
     return unsubscribe;
   }, []);
 
   async function getSpellsFromDb() {
       try {
-        //sort by index here
-          const querySnapshot = await getDocs(collection(db, "spells"));
+          const q = query(collection(db, "spells"), where("userId", "==", user.uid));
+          const querySnapshot = await getDocs(q);
+          //const querySnapshot = await getDocs(collection(db, "spells"));
           const fetchedSpells = querySnapshot.docs.map((spell) => ({
             ...spell.data(),
             id: spell.id,
           }));
-          //fetchedSpells.sort((a,b) => {return a.createdAt - b.createdAt});
+
+          const inTags = new Set();
+
+          let idx = 0;
+          while (idx < fetchedSpells.length) {
+            let idx2 = 0;
+            while(idx2 < fetchedSpells[idx].tags.length){
+              inTags.add(fetchedSpells[idx].tags[idx2]);
+              idx2++;
+            }
+            idx++;
+          }
+
+          setTags(inTags);
           setSpells(fetchedSpells);
       } catch (e) {
           console.error("Error fetching spells: ", e);
@@ -47,7 +65,7 @@ function Home() {
 
   useEffect(() => {
        if (user) {
-            // Do this only if the user is signed in.
+
             getSpellsFromDb();
         }
   }, [user]);
@@ -84,9 +102,10 @@ function Home() {
     
   } */
 
-  async function updateSpells(castingTime, notes, tags, id){
+  async function updateSpells(notes, tags, id){
     const newSpells = spells.map(existingSpell => {
       if (existingSpell.id == id) {
+        console.warn("asjoafs" + existingSpell.tags);
         return { ...existingSpell,
                 notes: notes,
                 tags:tags}
@@ -97,11 +116,12 @@ function Home() {
     setSpells(newSpells);
 
     const spellRef = doc(db, "spells", id);
-    await updateDoc(spellRef, {castingTime: castingTime, 
+    await updateDoc(spellRef, {
                 notes: notes,
                 tags:tags})
   }
 
+  //{[...tagsOp].map(tag => <option value={project}> {project} </option>)}
   return (
     <main>
       <div className='content'>
@@ -119,22 +139,24 @@ function Home() {
           </div>
         </header>
         <div className="main-content">
-            <div className="subheader">
+            <div className="subheaders">
                 <div><h2>All Spells</h2></div>
                 <div>
                   <label>
                     Filter: 
                     <select name="selectedTags" defaultValue="all">
-                      <option value="all">All</option>
-                      <option value="banana">Banana</option>
-                      <option value="orange">Orange</option>
+                     {[...tagsOp].map(tag => <option value={tag}> {tag} </option>)}
                     </select>
                   </label>
                   </div>
             </div>
           <div className='inner-content'>
-            
-            {spells.map((spells) => <SpellComponent key={spells.id} name={spells.name} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.notes} spellId={spells.id} updateSpells={updateSpells}/>)}
+            <div className="headings">
+                <h3 className="level">Level 1</h3>
+                <h3 className="level">Level 2</h3>
+              </div>
+              <h4 className="level">placeholder spell   v</h4>
+            {spells.map((spells) => <SpellComponent key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateSpells={updateSpells} updateTags={updateSpells}/>)}
           </div>
         </div>
       </div>

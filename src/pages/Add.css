@@ -1,9 +1,21 @@
-.subheader {
-  margin:0;
-  background-color: rgb(218, 183, 138);
-  display: flex;
+.search {
+  background-color: rgb(255, 255, 255);
   justify-content: center;
   font-weight: bold;
   padding: 10px;
   text-align: center;
+}
+
+.main-content{
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+}
+
+.inner-content{
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    flex-direction: column;
 }

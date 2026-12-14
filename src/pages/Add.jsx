@@ -12,6 +12,8 @@ function Home() {
   const [user, setUser] = useState(null);
   const [name, setName] = useState(null);
   const [spell, setSpell] = useState(null);
+  const [note, setNotes] = useState(null);
+  const [tags, setTags] = useState(null);
 
   const navigate = useNavigate();
 
@@ -23,31 +25,33 @@ function Home() {
       } else {
         // No user is logged in
         setUser(null);
-        // TODO 2c: send logged-out visitors to the /login page
         navigate("/login");
       }
     });
-    // Stop listening when the Lounge disappears from the screen
     return unsubscribe;
   }, []);
 
   async function addSpells() {
     console.warn("Woasdfw");
+              console.warn(tags);
     try {
           const spellRef = await addDoc(collection(db, "spells"), {
+                userId: user.uid,
+                level: spell.level,
                 name: spell.name,
                 castingTime: spell.casting_time,
                 range: spell.range,
                 components: spell.components[0],
                 duration: spell.duration,
                 description: spell.desc[0],
-                notes: "",
-                tags:""
+                notes: note,
+                //tags:tags
           });
-          console.warn("Wow");
+          
+          console.warn("tags: " + tags);
         } catch (e) {
             console.error("Error adding spell: ", e);
-            console.warn("NOO");
+            //console.warn("NOO");
         }
   }
 
@@ -57,6 +61,15 @@ async function findSpell(e) {
     const newSpell = await response.json();
     setSpell(newSpell);
 
+  }
+
+    async function updateSpell(notes, tags, id){
+
+    setNotes(notes);
+    setTags(tags);
+    console.warn("In add: " + tags);
+    console.warn(tags);
+    
   }
 
   return (
@@ -73,22 +86,22 @@ async function findSpell(e) {
           </div>
         </header>
         <div className="main-content">
-            <div className="subheader">
-      <form onSubmit={findSpell}>
-        <label htmlFor="userSpell">Search for a Spell to Add: </label>
-        <input
-          id="userSpell"
-          placeholder="e.g. acid-arrow"
-         onChange={(e) => setName(e.target.value)}
-        />
-        <button type="submit">Search</button>
-      </form>
+        <div className="search">
+            <form onSubmit={findSpell}>
+                <label htmlFor="userSpell">Search for a Spell to Add: </label>
+                <input
+                id="userSpell"
+                placeholder="e.g. acid-arrow"
+                onChange={(e) => setName(e.target.value)}
+                />
+                <button type="submit">Search</button>
+            </form>
             </div>
           <div className='inner-content'>
-            {spell && <SpellComponent name={spell.name} castingTime={spell.casting_time} range={spell.range} components={spell.components[0]} duration={spell.duration} description={spell.desc[0]} ></SpellComponent>}
+            {spell && <SpellComponent name={spell.name} level={spell.level} castingTime={spell.casting_time} range={spell.range} components={spell.components[0]} duration={spell.duration} description={spell.desc[0]} updateNotes={updateSpell} updateTags={updateSpell}></SpellComponent>}
             {spell && 
             <button className="btn" onClick={addSpells}>
-                <Link to="/Home">Add Spell</Link>
+                <Link to="/">Add Spell</Link>
             </button>}
           </div>
         </div>
