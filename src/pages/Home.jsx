@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import SpellComponent from "../components/SpellComponent.jsx";
+import levelsComponent from "../components/levelsComponent.jsx";
 import { onAuthStateChanged } from "firebase/auth";
 import './Home.css'
 import { collection, getDocs, updateDoc, doc, where, query } from "firebase/firestore";
@@ -14,9 +15,10 @@ function Home() {
 
   const [tagsOp, setTags] = useState(new Set());
 
-  const [filterBy, setFilter] = useState("All");
+  const [filterBy, setFilterBy] = useState("All");
 
   const navigate = useNavigate();
+  const levels = [1, 2, 3, 4, 5, 6];
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -114,12 +116,24 @@ function Home() {
       }
     });
     setSpells(newSpells);
-
+    
     const spellRef = doc(db, "spells", id);
     await updateDoc(spellRef, {
                 notes: notes,
                 tags:tags})
   }
+
+  function filterChange(e){
+    setFilterBy(e.target.value);
+  }
+
+    const visSpells = spells.filter((spell) => {
+    if (filterBy === 'All') {
+      return true;
+    } else {
+      return spell.tags.includes(filterBy);
+    }
+  });
 
   //{[...tagsOp].map(tag => <option value={project}> {project} </option>)}
   return (
@@ -144,8 +158,9 @@ function Home() {
                 <div>
                   <label>
                     Filter: 
-                    <select name="selectedTags" defaultValue="all">
-                     {[...tagsOp].map(tag => <option value={tag}> {tag} </option>)}
+                    <select name="selectedTags" defaultValue="All" onChange={filterChange}>
+                      <option  value={"All"}> All </option>
+                     {[...tagsOp].map(tag => <option key={tag} value={tag}> {tag} </option>)}
                     </select>
                   </label>
                   </div>
@@ -156,7 +171,7 @@ function Home() {
                 <h3 className="level">Level 2</h3>
               </div>
               <h4 className="level">placeholder spell   v</h4>
-            {spells.map((spells) => <SpellComponent key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateSpells={updateSpells} updateTags={updateSpells}/>)}
+            {visSpells.map((spells) => <SpellComponent key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateSpells={updateSpells} updateTags={updateSpells}/>)}
           </div>
         </div>
       </div>
