@@ -32,7 +32,7 @@ function SpellComponent({name, level, castingTime, range, duration, description,
             <p><span className='category'>Casting Time:</span> {castingTime}</p>
             <p><span className='category'>Range:</span> {range}</p>
             <p><span className='category'>Duration:</span> {duration}</p>
-            <p><span className='category'>Description:</span>: {description}</p>
+            <p><span className='category'>Description:</span> {description}</p>
             <div className="spellTitle" onDoubleClick={() => {setNotes(true)}}>
                 {editingNotes ? <textarea type="text" value={inputNotes} autoFocus onBlur={() => {setNotes(false), updateNotes(inputNotes, spellId)}} onChange={editNotes}/> : <p><span className='category'>Notes:</span> {inputNotes}</p> }
             </div> 
