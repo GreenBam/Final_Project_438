@@ -18,9 +18,6 @@ function SpellComponent({name, level, castingTime, range, duration, description,
     function editTags(e){
         var uTags = e.target.value.split(',');
         setTagArr(uTags);
-        console.warn("In comp: " + tagArr);
-        console.warn(uTags);
-        console.warn(tagArr);
         userTags(e.target.value)
     }
 
@@ -37,10 +34,10 @@ function SpellComponent({name, level, castingTime, range, duration, description,
             <p><span className='category'>Duration:</span> {duration}</p>
             <p><span className='category'>Description:</span>: {description}</p>
             <div className="spellTitle" onDoubleClick={() => {setNotes(true)}}>
-                {editingNotes ? <textarea type="text" value={inputNotes} autoFocus onBlur={() => {setNotes(false), updateNotes(inputNotes, tagArr, spellId)}} onChange={editNotes}/> : <p><span className='category'>Notes:</span> {inputNotes}</p> }
+                {editingNotes ? <textarea type="text" value={inputNotes} autoFocus onBlur={() => {setNotes(false), updateNotes(inputNotes, spellId)}} onChange={editNotes}/> : <p><span className='category'>Notes:</span> {inputNotes}</p> }
             </div> 
             <div className="spellTags" onDoubleClick={() => {setTags(true)}}>
-                {editingTags ? <input type="text" value={inputTags} autoFocus onBlur={() => {setTags(false), updateTags(inputNotes, tagArr, spellId)}} onChange={editTags}/> : <p><span className='category'>Tags:</span> {inputTags}</p> }
+                {editingTags ? <input type="text" value={inputTags} autoFocus onBlur={() => {setTags(false), updateTags(tagArr, spellId)}} onChange={editTags}/> : <p><span className='category'>Tags:</span> {inputTags}</p> }
             </div>
         </div>
          }

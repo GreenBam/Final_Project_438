@@ -8,13 +8,13 @@ import { Link, useNavigate } from "react-router-dom";
 
 
 function Add() {
-    const BASE_URL = "https://www.dnd5eapi.co/api/2014/spells/";
+  const BASE_URL = "https://www.dnd5eapi.co/api/2014/spells/";
   const [user, setUser] = useState(null);
   const [name, setName] = useState("");
   const [spell, setSpell] = useState(null);
   const [note, setNotes] = useState("");
   const [tags, setTags] = useState([]);
-    const [errorMessage, setErrorMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const navigate = useNavigate();
 

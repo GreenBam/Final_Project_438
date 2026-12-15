@@ -103,12 +103,28 @@ function Home() {
     
   } */
 
-  async function updateSpells(notes, tags, id){
+  async function updateNotes(notes, id){
     const newSpells = spells.map(existingSpell => {
       if (existingSpell.id == id) {
         //console.warn("asjoafs" + existingSpell.tags);
         return { ...existingSpell,
-                notes: notes,
+                notes: notes}
+      } else {
+        return existingSpell;
+      }
+    });
+    setSpells(newSpells);
+    
+    const spellRef = doc(db, "spells", id);
+    await updateDoc(spellRef, {
+                notes: notes})
+  }
+
+  async function updateTags(tags, id){
+    const newSpells = spells.map(existingSpell => {
+      if (existingSpell.id == id) {
+        //console.warn("asjoafs" + existingSpell.tags);
+        return { ...existingSpell,
                 tags:tags}
       } else {
         return existingSpell;
@@ -118,7 +134,6 @@ function Home() {
     
     const spellRef = doc(db, "spells", id);
     await updateDoc(spellRef, {
-                notes: notes,
                 tags:tags})
   }
 
@@ -168,7 +183,7 @@ function Home() {
             </div>
           <div className='inner-content'>
             <div className="headings">
-                {levels.map((level) => <LevelsComponent key={level} level={level} spells={visSpells} updateSpells={updateSpells} updateTags={updateSpells}/>)}
+                {levels.map((level) => <LevelsComponent key={level} level={level} spells={visSpells} updateNotes={updateNotes} updateTags={updateTags}/>)}
               </div>
           </div>
         </div>

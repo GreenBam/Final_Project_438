@@ -2,7 +2,7 @@ import './LevelsComponent.css'
 import SpellAccord from "./SpellAccord.jsx";
 //import { useState } from "react";
 
-function LevelsComponent({level, spells, updateSpells}){
+function LevelsComponent({level, spells, updateNotes, updateTags}){
     //console.warn("HEre's the level" + level);
 
     const visSpells = spells.filter((spell) => {
@@ -21,7 +21,7 @@ function LevelsComponent({level, spells, updateSpells}){
                 <h3> Level {level}</h3>
             </div>
             <div className='lisSpell'>
-                {visSpells.map((spells) => <SpellAccord key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateNotes={updateSpells} updateTags={updateSpells}/>)}
+                {visSpells.map((spells) => <SpellAccord key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateNotes={updateNotes} updateTags={updateTags}/>)}
                 
             </div>
         </div>
