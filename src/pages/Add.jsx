@@ -7,13 +7,13 @@ import { auth, db } from '../firebase.js';
 import { Link, useNavigate } from "react-router-dom";
 
 
-function Home() {
+function Add() {
     const BASE_URL = "https://www.dnd5eapi.co/api/2014/spells/";
   const [user, setUser] = useState(null);
-  const [name, setName] = useState(null);
+  const [name, setName] = useState("");
   const [spell, setSpell] = useState(null);
-  const [note, setNotes] = useState(null);
-  const [tags, setTags] = useState(null);
+  const [note, setNotes] = useState("");
+  const [tags, setTags] = useState([]);
 
   const navigate = useNavigate();
 
@@ -32,8 +32,8 @@ function Home() {
   }, []);
 
   async function addSpells() {
-    console.warn("Woasdfw");
-              console.warn(tags);
+    //console.warn("Woasdfw");
+              //console.warn(tags);
     try {
           const spellRef = await addDoc(collection(db, "spells"), {
                 userId: user.uid,
@@ -45,7 +45,7 @@ function Home() {
                 duration: spell.duration,
                 description: spell.desc[0],
                 notes: note,
-                //tags:tags
+                tags:tags
           });
           
           console.warn("tags: " + tags);
@@ -57,6 +57,10 @@ function Home() {
 
 async function findSpell(e) {
     e.preventDefault();
+
+    if(e.target.value === ""){
+        return;
+    }
     const response = await fetch(BASE_URL + name);
     const newSpell = await response.json();
     setSpell(newSpell);
@@ -67,8 +71,6 @@ async function findSpell(e) {
 
     setNotes(notes);
     setTags(tags);
-    console.warn("In add: " + tags);
-    console.warn(tags);
     
   }
 
@@ -80,22 +82,27 @@ async function findSpell(e) {
             <a className="logo"> Spell Organizer</a>
             <div>
             <button className="btn">
+              <Link to="/">Back</Link>
+            </button>
+            <button className="btn">
               <Link to="/logout">Log Out</Link>
             </button>
             </div>
           </div>
         </header>
         <div className="main-content">
-        <div className="search">
-            <form onSubmit={findSpell}>
-                <label htmlFor="userSpell">Search for a Spell to Add: </label>
-                <input
-                id="userSpell"
-                placeholder="e.g. acid-arrow"
-                onChange={(e) => setName(e.target.value)}
-                />
-                <button type="submit">Search</button>
-            </form>
+            <div className="subheader">
+                <div className="search">
+                    <form className="findSpell" onSubmit={findSpell}>
+                        <label htmlFor="userSpell">Search for a Spell to Add: </label>
+                        <input
+                        id="userSpell"
+                        placeholder="e.g. acid-arrow"
+                        onChange={(e) => setName(e.target.value)}
+                        />
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
             </div>
           <div className='inner-content'>
             {spell && <SpellComponent name={spell.name} level={spell.level} castingTime={spell.casting_time} range={spell.range} components={spell.components[0]} duration={spell.duration} description={spell.desc[0]} updateNotes={updateSpell} updateTags={updateSpell}></SpellComponent>}
@@ -110,4 +117,4 @@ async function findSpell(e) {
   );
 }
 
-export default Home;
+export default Add;

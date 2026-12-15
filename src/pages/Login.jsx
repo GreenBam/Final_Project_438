@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
+import {Link } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -23,8 +24,10 @@ function Login() {
   }
 
   return (
+    <div className="welcome">
+      <h1>Welcome to the Spell Organizer!</h1>
     <div className="centerContent">
-      <h1>Log in</h1>
+      <h2>Log in</h2>
       <form>
         <label htmlFor="email">Email: </label>
         <input value={email} type="email" id="email" name="email"
@@ -34,7 +37,9 @@ function Login() {
           onChange={(e) => setPassword(e.target.value)} />
         <button type="submit" onClick={loginUser}>Log in</button>
       </form>
+              <p>New user? Sign up <Link to="/signup">here</Link> </p>
       {errorMessage && <p className="error">{errorMessage}</p>}
+    </div>
     </div>
   );
 }

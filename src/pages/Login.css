@@ -1,0 +1,33 @@
+.centerContent{
+    border: 2px solid;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 20vw;
+    align-items: center;
+    padding-bottom: 1.5em;
+    height: 40vh;
+    background-color: aliceblue;
+    text-align: left;
+}
+
+.centerContent h2{
+    font-size: 1.5rem;
+}
+
+.welcome{
+    text-align: center;
+}
+
+.welcome form{
+    font-size: 0.75rem;
+}
+
+.welcome p {
+    font-size: 0.75rem;
+}
+
+.welcome input{
+    font-size: 0.75rem;
+}

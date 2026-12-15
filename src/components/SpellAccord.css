@@ -1,0 +1,32 @@
+.accordTitle {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    cursor: pointer;
+    color: white;
+    margin-top: 2px;
+    padding: 0.5rem;
+    border-bottom: 1px solid white;
+}
+
+.spellAccord{
+    width: 26vw;
+    color: white;
+}
+
+
+.accord-item{
+    background-color: rgb(74, 74, 74);
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.name{
+    font-weight: bolder;
+    font-size: 1rem;
+}
+
+.accord-item p{
+    font-size: 0.75rem;
+}

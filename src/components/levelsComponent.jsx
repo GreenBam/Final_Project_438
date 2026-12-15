@@ -1,12 +1,31 @@
-import './levelsComponent.css'
+import './LevelsComponent.css'
+import SpellAccord from "./SpellAccord.jsx";
 //import { useState } from "react";
 
-function levelsComponent(level){
+function LevelsComponent({level, spells, updateSpells}){
+    //console.warn("HEre's the level" + level);
+
+    const visSpells = spells.filter((spell) => {
+       // console.warn("HEre: " + spell.level + " " + level);
+    if (spell.level == level) {
+       // console.warn("True: ")
+      return true;
+    } else {
+      return false;
+    }
+  });
+
     return (
-        <div className="level">
-            <h2>{level}</h2>
+        <div className='levelContent'>
+            <div className="level">
+                <h3> Level {level}</h3>
+            </div>
+            <div className='lisSpell'>
+                {visSpells.map((spells) => <SpellAccord key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateNotes={updateSpells} updateTags={updateSpells}/>)}
+                
+            </div>
         </div>
     );
 }
 
-export default levelsComponent;
+export default LevelsComponent;

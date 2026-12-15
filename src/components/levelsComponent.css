@@ -1,5 +1,25 @@
 .level{
-    width: 10vw;
     background-color: black;
     color: white;
+    text-align: center;
+    width: 28vw;
+}
+
+.levelContent{
+    display: flex;
+    flex-direction: column;
+    gap:0.75rem;
+
+}
+
+.lisSpell{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .level{
+        width: 40vw;
+    }
 }

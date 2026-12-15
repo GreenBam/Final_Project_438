@@ -9,6 +9,8 @@ function SpellComponent({name, level, castingTime, range, components, duration, 
     const [inputTags, userTags] = useState(tags);
     const [tagArr, setTagArr] = useState([]);
 
+    
+
     function editNotes(e){
         userNotes(e.target.value)
     }
@@ -27,17 +29,16 @@ function SpellComponent({name, level, castingTime, range, components, duration, 
     return (
         <div className="spell">
             <h2 className='name'>{name}</h2>
-            <h4>Level: {level}</h4>
-            <h4>Casting Time: {castingTime}</h4>
-            <h4>Range: {range}</h4>
-            <h4>Components: {components}</h4>
-            <h4>Duration: {duration}</h4>
-            <h4>Description: {description}</h4>
+            <p><span className='category'>Level:</span> {level} </p>
+            <p><span className='category'>Casting Time:</span> {castingTime}</p>
+            <p><span className='category'>Range:</span> {range}</p>
+            <p><span className='category'>Duration:</span> {duration}</p>
+            <p><span className='category'>Description:</span> {description}</p>
             <div className="spellTitle" onDoubleClick={() => {setNotes(true)}}>
-                {editingNotes ? <textarea type="text" value={inputNotes} autoFocus onBlur={() => {setNotes(false), updateNotes(inputNotes, tagArr, spellId)}} onChange={editNotes}/> : <h4>Notes: {inputNotes}</h4> }
+                {editingNotes ? <textarea type="text" value={inputNotes} autoFocus onBlur={() => {setNotes(false), updateNotes(inputNotes, tagArr, spellId)}} onChange={editNotes}/> : <p><span className='category'>Notes:</span> {inputNotes}</p> }
             </div> 
             <div className="spellTags" onDoubleClick={() => {setTags(true)}}>
-                {editingTags ? <input type="text" value={inputTags} autoFocus onBlur={() => {setTags(false), updateTags(inputNotes, tagArr, spellId)}} onChange={editTags}/> : <p>Tags: {inputTags}</p> }
+                {editingTags ? <input type="text" value={inputTags} autoFocus onBlur={() => {setTags(false), updateTags(inputNotes, tagArr, spellId)}} onChange={editTags}/> : <p><span className='category'>Tags:</span> {inputTags}</p> }
             </div>
         </div>
     );

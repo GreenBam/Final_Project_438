@@ -34,15 +34,10 @@ body {
 }
 
 .main-content {
-  background-color: rgb(205, 205, 205);
   flex: 1 1 auto;
   display: flex;
   gap: 1em;
   justify-content: center;
-  /*
-  display:grid;
-  justify-content: center;
-  gap: 1em; */
 }
 
 .inner-content {

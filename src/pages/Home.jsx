@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import SpellComponent from "../components/SpellComponent.jsx";
-import levelsComponent from "../components/levelsComponent.jsx";
+import LevelsComponent from "../components/LevelsComponent.jsx";
 import { onAuthStateChanged } from "firebase/auth";
 import './Home.css'
 import { collection, getDocs, updateDoc, doc, where, query } from "firebase/firestore";
@@ -18,7 +17,7 @@ function Home() {
   const [filterBy, setFilterBy] = useState("All");
 
   const navigate = useNavigate();
-  const levels = [1, 2, 3, 4, 5, 6];
+  const levels = ["0", "1", "2", "3", "4", "5", "6"];
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -107,7 +106,7 @@ function Home() {
   async function updateSpells(notes, tags, id){
     const newSpells = spells.map(existingSpell => {
       if (existingSpell.id == id) {
-        console.warn("asjoafs" + existingSpell.tags);
+        //console.warn("asjoafs" + existingSpell.tags);
         return { ...existingSpell,
                 notes: notes,
                 tags:tags}
@@ -127,7 +126,7 @@ function Home() {
     setFilterBy(e.target.value);
   }
 
-    const visSpells = spells.filter((spell) => {
+  const visSpells = spells.filter((spell) => {
     if (filterBy === 'All') {
       return true;
     } else {
@@ -154,24 +153,23 @@ function Home() {
         </header>
         <div className="main-content">
             <div className="subheaders">
-                <div><h2>All Spells</h2></div>
+              <div className="subheaders-inner">
+                <div><h2>{filterBy} Spells</h2></div>
                 <div>
                   <label>
-                    Filter: 
+                    Filter:  
                     <select name="selectedTags" defaultValue="All" onChange={filterChange}>
                       <option  value={"All"}> All </option>
                      {[...tagsOp].map(tag => <option key={tag} value={tag}> {tag} </option>)}
                     </select>
                   </label>
                   </div>
+                </div>
             </div>
           <div className='inner-content'>
             <div className="headings">
-                <h3 className="level">Level 1</h3>
-                <h3 className="level">Level 2</h3>
+                {levels.map((level) => <LevelsComponent key={level} level={level} spells={visSpells} updateSpells={updateSpells} updateTags={updateSpells}/>)}
               </div>
-              <h4 className="level">placeholder spell   v</h4>
-            {visSpells.map((spells) => <SpellComponent key={spells.id} name={spells.name} level={spells.level} castingTime={spells.castingTime} range={spells.range} components={spells.components} duration={spells.duration} description={spells.description} notes={spells.notes} tags={spells.tags} spellId={spells.id} updateSpells={updateSpells} updateTags={updateSpells}/>)}
           </div>
         </div>
       </div>
