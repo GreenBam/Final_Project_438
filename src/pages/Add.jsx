@@ -14,6 +14,7 @@ function Add() {
   const [spell, setSpell] = useState(null);
   const [note, setNotes] = useState("");
   const [tags, setTags] = useState([]);
+    const [errorMessage, setErrorMessage] = useState(null);
 
   const navigate = useNavigate();
 
@@ -102,6 +103,7 @@ async function findSpell(e) {
                         />
                         <button type="submit">Search</button>
                     </form>
+                    <p>Note: write spells with a dash when there is a space</p>
                 </div>
             </div>
           <div className='inner-content'>

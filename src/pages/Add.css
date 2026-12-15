@@ -5,6 +5,12 @@
 width: 25vw;
 }
 
+.search p{
+  text-align: center;
+  font-weight: lighter;
+  font-size: 0.75rem;
+}
+
 
 .main-content{
     display: flex; 
